@@ -1,6 +1,6 @@
 const en = {
   navbar: {
-    role: "Web Developer | Designer",
+    role: "Software developer",
     about: "About",
     projects: "Projects",
     services: "Services",

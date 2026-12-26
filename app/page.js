@@ -16,7 +16,7 @@ import TestimonialsSection from "./components/TestimonialsSection";
 
 export default function Home() {
   return (
-    <main className="my-20  bg-gray-50  ">
+    <main className="lg:my-20 my-4  bg-gray-50  ">
       <About />
       <Grid />
       <ListProjectCard />

@@ -1,6 +1,6 @@
 const fr = {
   navbar: {
-    role: "Développeuse web | Designer",
+    role: "Développeuse web",
     about: "À propos",
     projects: "Projets",
     services: "Services",

@@ -29,7 +29,7 @@ const About = () => {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
-      className="flex flex-col text-center items-center justify-center gap-10 px-4 py-12 mb-10"
+      className="flex flex-col text-center items-center justify-center gap-10 lg:px-16 px-4 py-12 mb-10"
       id="about"
     >
       <motion.h1
