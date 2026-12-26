@@ -48,7 +48,29 @@ const fr = {
           "Développement front-end",
         ],
       },
+      {
+        title: "Certification en CI/CD et DevOps",
+        institution: "Le Bon Développeur – Tunisie",
+        descriptions: [
+          "Formation en ligne de 45 heures consacrée au CI/CD",
+          "Pratique de Docker et découverte de la conteneurisation",
+          "Automatisation des workflows avec GitHub Actions",
+          "Étude des processus de déploiement et des pratiques DevOps",
+        ],
+      },
+      {
+        title: "Certification en développement back-end d’applications web",
+        institution: "UTICA – Fédération nationale des TIC, Tunisie",
+        descriptions: [
+          "Formation de deux mois au développement back-end avec Laravel",
+          "Conception et gestion de systèmes back-end avec Laravel et PHP",
+          "Travail avec des bases de données, des API et l’architecture web",
+          "Bonnes pratiques du développement back-end et bases du déploiement",
+        ],
+      },
     ],
+    previous: "Formation précédente",
+    next: "Formation suivante",
   },
   softSkills: [
     {

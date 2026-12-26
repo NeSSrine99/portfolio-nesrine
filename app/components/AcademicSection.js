@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
-import { FaGraduationCap } from "react-icons/fa6";
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { FaChevronLeft, FaChevronRight, FaGraduationCap } from "react-icons/fa";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 const cardVariants = {
@@ -15,44 +15,82 @@ const cardVariants = {
   },
 };
 
-const AcademicCard = () => {
-  const { t } = useLanguage();
+export default function AcademicCard() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const { locale, t } = useLanguage();
+  const visibleCards = t.academic.items.slice(currentIndex, currentIndex + 2);
+
+  const previousEntry = () => {
+    setCurrentIndex((index) => Math.max(index - 1, 0));
+  };
+
+  const nextEntry = () => {
+    setCurrentIndex((index) =>
+      Math.min(index + 1, t.academic.items.length - 2),
+    );
+  };
+
   return (
     <section
-      className="flex flex-col items-center bg-white shadow px-4 py-12 space-y-12"
+      className="flex flex-col items-center bg-white px-4 py-12 rounded-lg shadow-lg overflow-hidden"
       id="academic"
     >
-      {t.academic.items.map((item, index) => (
-        <motion.div
-          key={index}
-          className="relative   flex   items-start w-full max-w-3xl space-y-6 sm:space-y-0 "
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={cardVariants}
-        >
-          {/* Vertical Column */}
-          <div className="flex flex-col items-center">
-            <FaGraduationCap className="w-10 h-10 text-Primary" />
-            <div className="w-1 sm:h-40 h-69  bg-gradient-to-b from-purple-500 to-pink-400 mt-3 rounded-full"></div>
-          </div>
+      <div className="w-full max-w-4xl space-y-10">
+        <AnimatePresence mode="wait">
+          {visibleCards.map((item, index) => (
+            <motion.div
+              key={`${locale}-${item.title}`}
+              className="flex items-start w-full"
+              initial="hidden"
+              animate="visible"
+              exit={{ opacity: 0, y: -20 }}
+              variants={cardVariants}
+            >
+              <div className="flex flex-col items-center">
+                <FaGraduationCap className="w-10 h-10 text-purple-500" />
+                {currentIndex + index < t.academic.items.length - 1 && (
+                  <div className="w-1 h-40 bg-gradient-to-b from-purple-500 to-pink-400 mt-3 rounded-full" />
+                )}
+              </div>
 
-          {/* Text Content */}
-          <div className="flex-1 py-4 px-2">
-            <h2 className="text-lg font-bold text-black mb-1">{item.title}</h2>
-            <p className="text-gray-600 text-sm italic mb-4">
-              {item.institution}
-            </p>
-            <ul className="text-gray-700 space-y-2 text-sm list-disc list-inside">
-              {item.descriptions.map((description) => (
-                <li key={description}>{description}</li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
-      ))}
+              <div className="flex-1 py-4 px-4">
+                <h2 className="text-lg font-bold text-black mb-1">
+                  {item.title}
+                </h2>
+                <p className="text-gray-600 text-sm italic mb-4">
+                  {item.institution}
+                </p>
+                <ul className="text-gray-700 space-y-2 text-sm list-disc list-inside">
+                  {item.descriptions.map((description) => (
+                    <li key={description}>{description}</li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+
+      <div className="flex items-center gap-4 mt-10">
+        <button
+          type="button"
+          onClick={previousEntry}
+          disabled={currentIndex === 0}
+          aria-label={t.academic.previous}
+          className="p-3 rounded-full bg-purple-100 hover:bg-purple-200 transition disabled:opacity-40"
+        >
+          <FaChevronLeft className="w-5 h-5 text-purple-600" />
+        </button>
+        <button
+          type="button"
+          onClick={nextEntry}
+          disabled={currentIndex >= t.academic.items.length - 2}
+          aria-label={t.academic.next}
+          className="p-3 rounded-full bg-purple-100 hover:bg-purple-200 transition disabled:opacity-40"
+        >
+          <FaChevronRight className="w-5 h-5 text-purple-600" />
+        </button>
+      </div>
     </section>
   );
-};
-
-export default AcademicCard;
+}

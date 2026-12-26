@@ -48,7 +48,29 @@ const en = {
           "Front-end development",
         ],
       },
+      {
+        title: "Certificate in CI/CD and DevOps",
+        institution: "Le bon développeur – Tunisia",
+        descriptions: [
+          "Completed a 45-hour online training program in CI/CD",
+          "Worked with Docker and containerization concepts",
+          "Learned GitHub Actions for automation workflows",
+          "Studied deployment processes and DevOps practices",
+        ],
+      },
+      {
+        title: "Certificate in Back-End Web Application Development",
+        institution: "UTICA – National Federation of ICT, Tunisia",
+        descriptions: [
+          "Completed a two-month training program in Laravel back-end development",
+          "Built and managed back-end systems using Laravel and PHP",
+          "Worked with databases, APIs, and web application architecture",
+          "Learned back-end development best practices and deployment fundamentals",
+        ],
+      },
     ],
+    previous: "Previous education entry",
+    next: "Next education entry",
   },
   softSkills: [
     {
