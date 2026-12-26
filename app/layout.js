@@ -15,7 +15,7 @@ const roboto = Roboto({
 const siteUrl = "https://nesrine-nasri.vercel.app";
 const siteTitle = "Nesrine Nasri | Web Developer in Tunisia";
 const siteDescription =
-  "Explore Nesrine Nasri’s portfolio: a Tunisia-based web developer specializing in React, Next.js, and accessible UI/UX. Discover selected projects, skills, and experience.";
+  "Explore Nesrine Nasri’s portfolio, a web developer from Tunisia passionate about building modern, functional, and user-friendly web applications. Discover her projects, technical skills, and professional experience.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -46,7 +46,7 @@ export const metadata = {
     alternateLocale: ["fr_FR"],
     images: [
       {
-        url: "/images/header2.jpeg",
+        url: "/images/nesrin.png",
         alt: "Portfolio of Nesrine Nasri, web developer in Tunisia",
       },
     ],
