@@ -30,7 +30,7 @@ const DesignCard = ({
       whileHover={{ scale: 1.05, boxShadow: "0px 15px 35px rgba(0,0,0,0.25)" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       viewport={{ once: true }}
-      className="w-full max-w-[350px] h-[250px] mx-auto relative rounded-3xl overflow-hidden border-2 border-gray-200 bg-white"
+      className="relative mx-auto h-[250px] w-full overflow-hidden rounded-3xl border-2 border-gray-200 bg-white"
     >
       {/* Image carousel */}
       <Swiper
@@ -40,13 +40,14 @@ const DesignCard = ({
         loop
         autoplay={{ delay: 3500, disableOnInteraction: false }}
         pagination={{ clickable: true }}
+        className="h-full w-full"
       >
         {images.map((src, index) => (
-          <SwiperSlide key={index}>
+          <SwiperSlide key={index} className="relative h-full w-full">
             <img
               src={src}
               alt={`${title} Slide ${index + 1}`}
-              className="w-full h-full object-cover rounded-3xl"
+              className="absolute inset-0 h-full w-full rounded-3xl object-cover"
               loading="lazy"
             />
           </SwiperSlide>

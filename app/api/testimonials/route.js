@@ -3,7 +3,7 @@ const Testimonials = [
     id: 1,
     name: "Roua Sallami",
     title: "Front-End Developer",
-    image: "/images/roua.jpeg",
+    image: "/images/roua.png",
     testimonial:
       "Working with this team has been an incredible experience. Their attention to detail and passion for quality .",
   },

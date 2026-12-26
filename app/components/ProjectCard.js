@@ -35,21 +35,21 @@ const ProjectCard = ({
       }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       viewport={{ once: true, amount: 0.3 }}
-      className="relative mx-auto rounded"
+      className="relative h-full w-full rounded"
     >
       {/* Dev */}
       {activeCard === "dev" && (
-        <div className="max-w-[400px] p-4 rounded-xl shadow-lg bg-white transition-all duration-300">
+        <div className="h-full w-full p-4 rounded-xl shadow-lg bg-white transition-all duration-300 flex flex-col">
           <div className="relative overflow-hidden rounded-md aspect-[16/9]">
             <img
               src={imageDev}
               alt="image"
-              className="w-full h-[200px] rounded-md object-cover"
+              className="h-40 w-full rounded-md object-cover sm:h-[200px]"
             />
           </div>
 
-          <div className="flex flex-col items-center justify-start gap-4 mt-4">
-            <div className="flex flex-col items-start gap-2 w-full">
+          <div className="flex flex-1 flex-col items-center justify-start gap-4 mt-4">
+            <div className="flex h-full flex-col items-start gap-2 w-full">
               <div className="flex justify-between w-full">
                 <h3 className="text-left font-semibold text-lg sm:text-xl">
                   {name}
@@ -87,7 +87,7 @@ const ProjectCard = ({
                 ))}
               </div>
 
-              <div className="flex justify-between items-start w-full mt-3 gap-2">
+              <div className="flex justify-between items-start w-full mt-auto pt-3 gap-2">
                 <Link href={liveSite}>
                   <div className="flex items-center gap-1 text-sm text-blue-600 cursor-pointer hover:underline">
                     <p>{t.projects.live}</p>

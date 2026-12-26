@@ -14,7 +14,7 @@ const ElegantServiceCard = ({
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay }}
       whileHover={{ scale: 1.03 }}
-      className="relative group  rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-white max-w-sm hover:border-pink-400 "
+      className="relative group flex h-full min-h-48 w-full flex-col rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-white hover:border-pink-400"
     >
       {/* Icon container */}
       <div className="absolute  top-0 left-6  -translate-y-1/2 bg-gray-50 px-4">

@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 import { useLanguage } from "../i18n/LanguageProvider";
 
-// أنيميشن عام للحاوية
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -16,7 +16,7 @@ const containerVariants = {
   },
 };
 
-// أنيميشن لكل عنصر (بطاقة)
+
 const itemVariants = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0 },
@@ -35,7 +35,7 @@ const ListProjectCard = () => {
 
   return (
     <div
-      className="flex flex-col items-center justify-center py-10 lg:px-20"
+      className="flex w-full flex-col items-center justify-center px-4 py-10 sm:px-6 lg:px-20"
       id="projects"
     >
       <motion.h1
@@ -57,13 +57,17 @@ const ListProjectCard = () => {
       </motion.p>
 
       <motion.div
-        className="grid lg:grid-cols-3 md:grid-cols-2 gap-4"
+        className="grid w-full max-w-5xl grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
         {projects.map((project) => (
-          <motion.div key={project.id} variants={itemVariants}>
+          <motion.div
+            key={project.id}
+            variants={itemVariants}
+            className="h-full"
+          >
             <ProjectCard
               {...project}
               role={t.projects.items[project.id - 1]?.role ?? project.role}

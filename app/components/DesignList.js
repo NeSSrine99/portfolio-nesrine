@@ -25,7 +25,7 @@ const DesignList = () => {
       <p className="text-gray-500 text-center max-w-xl mx-auto mb-10">
         {t.design.description}
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 sm:gap-6 gap-4 ">
+      <div className="grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
         {designs.map((design) => (
           <DesignCard
             key={design.id}

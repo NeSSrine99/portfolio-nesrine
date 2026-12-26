@@ -13,7 +13,7 @@ const TestimonialCard = ({
     <div className="relative max-w-md mx-auto">
       {/* Border Gradient Animation Circle */}
       <div className="relative rounded-2xl p-[2px]">
-        {/* متحرك: دوران الـ border gradient */}
+        {/* border gradient */}
         <motion.div
           className="absolute inset-0 rounded-2xl z-0"
           style={{

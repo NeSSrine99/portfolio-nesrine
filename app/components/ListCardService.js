@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import ServiceCard from "./ServiceCard";
 import { useLanguage } from "../i18n/LanguageProvider";
 
-// حركات الأنيميشن
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -46,15 +46,19 @@ const ListCardService = () => {
       <p className="text-center text-gray-500 max-w-xl mx-auto mb-10">
         {t.services.description}
       </p>
-      <main className="flex flex-col items-center justify-center py-10  lg:px-20">
+      <main className="flex w-full flex-col items-center justify-center px-4 py-10 sm:px-6 lg:px-20">
         <motion.div
-          className="grid lg:grid-cols-3 md:grid-cols-2  lg:gap-4 md:gap-4 gap-4"
+          className="grid w-full max-w-5xl grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
         >
           {services.map((service) => (
-            <motion.div key={service.id} variants={itemVariants}>
+            <motion.div
+              key={service.id}
+              variants={itemVariants}
+              className="h-full"
+            >
               <ServiceCard
                 {...service}
                 name={t.services.items[service.id - 1]?.name ?? service.name}

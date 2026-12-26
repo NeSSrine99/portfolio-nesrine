@@ -136,7 +136,6 @@ const Projects = [
       "/images/Nextjs.png",
       "/images/tail.svg",
       "/images/node-js.svg",
-      "/images/render.svg",
     ],
   },
 ];

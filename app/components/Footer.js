@@ -1,107 +1,69 @@
 "use client";
-import React from "react";
 
-import { useState } from "react";
 import { useLanguage } from "../i18n/LanguageProvider";
-import {
-  FaLocationArrow,
-  FaGithub,
-  FaLinkedin,
-  FaGitlab,
-  FaChevronUp,
-} from "react-icons/fa6";
+import { FaLocationArrow, FaGithub, FaLinkedin, FaGitlab } from "react-icons/fa6";
+
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/NeSSrine99",
+    Icon: FaGithub,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/nesrine-nasri-b6a348244/",
+    Icon: FaLinkedin,
+  },
+  {
+    label: "GitLab",
+    href: "https://gitlab.com/nesrinasri99",
+    Icon: FaGitlab,
+  },
+];
 
 const Footer = () => {
-  const [isPanelOpen, setIsPanelOpen] = useState(false);
   const { t } = useLanguage();
 
   return (
-    <footer className="relative w-full pt-4 pb-10 bg-white overflow-hidden">
-      {/* ✅ Hidden Panel */}
-      {/* <div
-        className={`absolute top-0 left-1/2 transform -translate-x-1/2 w-full max-w-md bg-Primary shadow-xl rounded-t-3xl transition-all duration-500 z-100 ${
-          isPanelOpen ? "h-48" : "h-8"
-        }`}
-      > */}
-      {/* Toggle Icon */}
-      {/* <div
-          className="flex justify-center items-center cursor-pointer h-8"
-          onClick={() => setIsPanelOpen(!isPanelOpen)}
-        >
-          <FaChevronUp
-            className={`text-gray-500 transition-transform ${
-              isPanelOpen ? "rotate-180" : ""
-            }`}
-          />
-        </div> */}
-
-      {/* Content */}
-      {/* <div
-          className={`flex flex-col items-center justify-center px-4 transition-opacity duration-500 ${
-            isPanelOpen ? "opacity-100 mt-4" : "opacity-0 pointer-events-none"
-          }`}
-        >
-          <p className="text-gray-700 text-sm mb-3 text-center">
-            Want to contact me quickly?
+    <footer className="border-t border-gray-100 bg-white px-4 py-10 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-6xl">
+        <div className="rounded-3xl bg-gray-50 px-6 py-12 text-center sm:px-10 sm:py-16">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
+            {t.contact.footerTitle}
+            <span className="text-Primary">{t.contact.footerAccent}</span>
+            {t.contact.footerTitleEnd}
+          </h2>
+          <p className="mx-auto my-5 max-w-xl text-base leading-7 text-gray-600">
+            {t.contact.footerDescription}
           </p>
-          <a href="mailto:nesrinasri99@gmail.com">
-            <button className="bg-Primary text-white px-4 py-2 rounded-full flex items-center gap-2 hover:brightness-110 transition text-sm">
-              Let’s get in touch <FaLocationArrow />
-            </button>
-          </a>
-        </div> */}
-      {/* </div> */}
-
-      {/* ✅ Main Footer Content */}
-      <div className="flex flex-col items-center text-center z-10 relative">
-        <h1 className="text-3xl sm:text-4xl font-bold text-black">
-          {t.contact.footerTitle}<span className="text-Primary">{t.contact.footerAccent}</span>{t.contact.footerTitleEnd}
-        </h1>
-        <p className="text-gray-600 md:mt-6 my-5 text-base max-w-xl">
-          {t.contact.footerDescription}
-        </p>
-        <a href="mailto:nesrinasri99@gmail.com">
-          <button className="mt-4 bg-Primary text-white px-6 py-2 rounded-full flex items-center gap-2 hover:brightness-110 transition">
-            {t.contact.getInTouch} <FaLocationArrow />
-          </button>
-        </a>
-      </div>
-
-      {/* ✅ Footer Bottom */}
-      <div className="flex mt-16 md:flex-row flex-col justify-between items-center px-6 text-gray-600 gap-6">
-        <p className="text-sm md:text-base">&copy; 2024 Nesrin Nasri</p>
-
-        <div className="flex items-center gap-4">
           <a
-            href="https://github.com/NeSSrine99"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:nesrinasri99@gmail.com"
+            className="mt-3 inline-flex items-center gap-2 rounded-full bg-Primary px-6 py-3 font-medium text-white transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-Primary"
           >
-            <FaGithub
-              size={24}
-              className="text-xl hover:text-black cursor-pointer transition hover:scale-130"
-            />
+            {t.contact.getInTouch}
+            <FaLocationArrow aria-hidden="true" />
           </a>
-          <a
-            href="https://www.linkedin.com/in/nesrine-nasri-b6a348244/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaLinkedin
-              size={24}
-              className="text-xl hover:text-blue-600 cursor-pointer transition hover:scale-130"
-            />
-          </a>
-          <a
-            href="https://gitlab.com/nesrinasri99"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaGitlab
-              size={24}
-              className="text-xl hover:text-orange-600 cursor-pointer transition hover:scale-130"
-            />
-          </a>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-5 border-t border-gray-100 pt-6 text-sm text-gray-500 sm:flex-row">
+          <p>&copy; {new Date().getFullYear()} Nesrin Nasri</p>
+          <nav aria-label="Social media">
+            <ul className="flex items-center gap-3">
+              {socialLinks.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition hover:border-Primary hover:text-Primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-Primary"
+                  >
+                    <Icon aria-hidden="true" size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>
