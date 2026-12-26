@@ -1,6 +1,6 @@
 "use client";
 
-import allSkills from "../api/skills/route";
+import allSkills from "../data/skills";
 
 const ScrollingSkills = ({
   skills = allSkills,
