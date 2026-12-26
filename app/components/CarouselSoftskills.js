@@ -6,61 +6,68 @@ import "swiper/css";
 import "swiper/css/navigation";
 import { CiCircleChevLeft, CiCircleChevRight } from "react-icons/ci";
 import SoftSkillsCard from "./SoftSkills";
-import { useRef } from "react";
+import softSkillsData from "../data/page";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 const Carousel = () => {
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
   const { t } = useLanguage();
+  const softSkills = softSkillsData.map((skill, index) => ({
+    ...skill,
+    ...t.softSkills[index],
+  }));
 
   return (
-    <div className="relative py-4 px-4 sm:px-8 max-w-full sm:max-w-[500px] mx-auto border-2 border-gray-200 bg-white rounded-lg shadow-lg overflow-hidden">
+    <div className="soft-skills-carousel relative mx-auto w-full max-w-[500px] overflow-hidden rounded-lg border-2 border-gray-200 bg-white px-2 py-4 shadow-lg sm:px-4">
       {/* Custom Navigation Buttons */}
       <button
-        ref={prevRef}
-        className="absolute z-10 left-1 sm:left-2 top-1/2 -translate-y-1/2 bg-white p-1 rounded-full shadow hover:scale-110 transition"
+        type="button"
+        aria-label={t.softSkillsPrevious}
+        className="soft-skills-prev absolute left-1 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white p-1 shadow transition hover:scale-110 sm:left-2"
       >
         <CiCircleChevLeft size={24} className="text-gray-600" />
       </button>
       <button
-        ref={nextRef}
-        className="absolute z-10 right-1 sm:right-2 top-1/2 -translate-y-1/2 bg-white p-1 rounded-full shadow hover:scale-110 transition"
+        type="button"
+        aria-label={t.softSkillsNext}
+        className="soft-skills-next absolute right-1 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white p-1 shadow transition hover:scale-110 sm:right-2"
       >
-        <CiCircleChevRight size={24} className="text-gray-600 " />
+        <CiCircleChevRight size={24} className="text-gray-600" />
       </button>
 
       {/* Swiper */}
       <Swiper
         modules={[Navigation]}
-        loop={true}
-        onBeforeInit={(swiper) => {
-          if (swiper.params.navigation) {
-            swiper.params.navigation.prevEl = prevRef.current;
-            swiper.params.navigation.nextEl = nextRef.current;
-          }
+        navigation={{
+          prevEl: ".soft-skills-carousel .soft-skills-prev",
+          nextEl: ".soft-skills-carousel .soft-skills-next",
         }}
+        loop={true}
         breakpoints={{
           0: {
-            slidesPerView: 1.2,
-            spaceBetween: 2,
+            slidesPerView: 1,
+            spaceBetween: 8,
+            centeredSlides: true,
+          },
+          480: {
+            slidesPerView: 1.5,
+            spaceBetween: 10,
             centeredSlides: true,
           },
           640: {
-            slidesPerView: 2.2,
+            slidesPerView: 2,
             spaceBetween: 10,
             centeredSlides: true,
           },
           768: {
-            slidesPerView: 2.2,
+            slidesPerView: 2,
             spaceBetween: 12,
             centeredSlides: true,
           },
         }}
-        className="px-4 sm:px-6"
+        className="px-8 sm:px-10"
       >
-        {t.softSkills.map((skill, index) => (
-          <SwiperSlide key={index}>
+        {softSkills.map((skill) => (
+          <SwiperSlide key={skill.id}>
             {({ isActive }) => (
               <div
                 className={`my-4 transition-all duration-300 relative ${

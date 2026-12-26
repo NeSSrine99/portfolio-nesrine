@@ -5,7 +5,7 @@ const Projects = [
     imageFigma: "/images/VideoEmc.webm",
     name: "Emc",
     nameSociete: "Tak&Me",
-    role: "Stagieur In Front-End",
+    role: "Team Front-End",
     linkSociete:
       "https://www.linkedin.com/company/tekandme/posts/?feedView=all",
     desc: "EMC is a robust web-based content management platform with an integrated, user-friendly dashboard, enabling continuous and efficient content control through advanced features.",
@@ -64,7 +64,7 @@ const Projects = [
     imageFigma: "/images/Ipalm-site.png",
     nameSociete: "iPalm",
     name: " ipalm ",
-    role: "stagieur in Front-End",
+    role: "Team Front-End",
     linkSociete:
       "https://www.linkedin.com/company/ipalmtech/posts/?feedView=all",
     desc: "During my internship, I helped build the company website using React.js and Node.js, focusing on responsive UI, client-server integration, and performance optimization.",

@@ -61,13 +61,14 @@ const fr = {
         ],
       },
       {
-        title: "Certification en développement back-end d’applications web",
+        title: "Formation en développement Back-End avec PHP et Laravel",
         institution: "UTICA – Fédération nationale des TIC, Tunisie",
         descriptions: [
-          "Formation de deux mois au développement back-end avec Laravel",
-          "Conception et gestion de systèmes back-end avec Laravel et PHP",
-          "Travail avec des bases de données, des API et l’architecture web",
-          "Bonnes pratiques du développement back-end et bases du déploiement",
+          "Formation pratique de deux mois en développement back-end",
+          "Développement d’applications web avec PHP et Laravel",
+          "Conception et gestion de bases de données MySQL",
+          "Création et gestion des fonctionnalités back-end et des API",
+          "Application des bonnes pratiques de développement web",
         ],
       },
     ],
@@ -116,8 +117,13 @@ const fr = {
         "S’appuyer sur la logique pour comprendre les systèmes et en améliorer les performances.",
     },
   ],
+  softSkillsPrevious: "Compétence précédente",
+  softSkillsNext: "Compétence suivante",
   certificates: {
     view: "Voir le certificat",
+    verifyOnline: "Vérifier le certificat en ligne",
+    close: "Fermer l’aperçu du certificat",
+    certificate: "certificat",
   },
   projects: {
     title: "Projets",
@@ -129,47 +135,47 @@ const fr = {
     code: "Code source",
     items: [
       {
-        role: "Stagiaire front-end",
+        role: "Développeuse Front-End",
         description:
           "EMC est une plateforme web de gestion de contenu complète, dotée d’un tableau de bord intuitif. Ses fonctionnalités avancées permettent de gérer les contenus efficacement et en continu.",
       },
       {
-        role: "Développeuse full-stack",
+        role: "	Développeuse Full-Stack",
         description:
           "Gift Shop est une boutique en ligne dédiée aux cadeaux faits main. Réalisée avec Next.js côté front-end et Strapi comme CMS back-end, elle comprend un catalogue, un panier et un tableau de bord d’administration des produits.",
       },
       {
-        role: "Développeuse full-stack",
+        role: "	Développeuse Full-Stack",
         description:
           "Un site de pharmacie moderne qui permet de parcourir et de commander des médicaments en ligne, de consulter les détails des produits et d’obtenir des conseils de santé grâce à une interface intuitive.",
       },
       {
-        role: "Développeuse full-stack",
+        role: "	Développeuse Full-Stack",
         description:
           "Un site de location moderne pour découvrir et réserver des logements en ligne, consulter leurs caractéristiques et contacter facilement les propriétaires.",
       },
       {
-        role: "Stagiaire front-end",
+        role: "	Développeuse Front-End",
         description:
           "Lors de mon stage, j’ai contribué au développement du site de l’entreprise avec React.js et Node.js, en travaillant sur une interface adaptative, l’intégration client-serveur et l’optimisation des performances.",
       },
       {
-        role: "Développeuse full-stack",
+        role: "	Développeuse Full-Stack",
         description:
           "Un site de location moderne pour découvrir et réserver des logements en ligne, consulter leurs caractéristiques et contacter facilement les propriétaires.",
       },
       {
-        role: "Développeuse full-stack",
+        role: "	Développeuse Full-Stack",
         description:
           "Un service moderne de livraison de repas pour parcourir les menus, commander en ligne, consulter les informations des restaurants et contacter les livreurs depuis une interface intuitive.",
       },
       {
-        role: "Développeuse full-stack",
+        role: "	Développeuse Full-Stack",
         description:
           "Un portfolio personnel qui présente mes projets, compétences, certifications et expériences professionnelles dans une interface moderne mettant mon travail en valeur.",
       },
       {
-        role: "Développeuse full-stack",
+        role: "	Développeuse Full-Stack",
         description:
           "Guestbook est une application full-stack qui permet de publier et de consulter des messages publics. Le front-end est réalisé avec Next.js, le back-end avec Node.js et Express, et l’application est déployée sur Vercel et Render.",
       },

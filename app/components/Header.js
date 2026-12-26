@@ -25,7 +25,7 @@
           <p className="text-sm tracking-wide uppercase ">
             {t.header.greeting}
           </p>
-          <h1 className="text-2xl lg:text-4xl font-bold leading-tight">
+          <h1 className="text-3xl lg:text-4xl font-bold leading-tight">
             {t.header.headline}
           </h1>
           <p className="lg:text-lg text-m tracking-widest font-light">

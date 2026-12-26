@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FaChevronLeft, FaChevronRight, FaGraduationCap } from "react-icons/fa";
 import { useLanguage } from "../i18n/LanguageProvider";
 
+const pageSize = 2;
+
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.95, y: 30 },
   visible: {
@@ -16,18 +18,21 @@ const cardVariants = {
 };
 
 export default function AcademicCard() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0);
   const { locale, t } = useLanguage();
-  const visibleCards = t.academic.items.slice(currentIndex, currentIndex + 2);
+  const pageCount = Math.ceil(t.academic.items.length / pageSize);
+  const currentIndex = currentPage * pageSize;
+  const visibleCards = t.academic.items.slice(
+    currentIndex,
+    currentIndex + pageSize,
+  );
 
   const previousEntry = () => {
-    setCurrentIndex((index) => Math.max(index - 1, 0));
+    setCurrentPage((page) => Math.max(page - 1, 0));
   };
 
   const nextEntry = () => {
-    setCurrentIndex((index) =>
-      Math.min(index + 1, t.academic.items.length - 2),
-    );
+    setCurrentPage((page) => Math.min(page + 1, pageCount - 1));
   };
 
   return (
@@ -37,20 +42,18 @@ export default function AcademicCard() {
     >
       <div className="w-full max-w-4xl space-y-10">
         <AnimatePresence mode="wait">
-          {visibleCards.map((item, index) => (
+          {visibleCards.map((item) => (
             <motion.div
               key={`${locale}-${item.title}`}
-              className="flex items-start w-full"
+              className="flex w-full items-stretch"
               initial="hidden"
               animate="visible"
               exit={{ opacity: 0, y: -20 }}
               variants={cardVariants}
             >
               <div className="flex flex-col items-center">
-                <FaGraduationCap className="w-10 h-10 text-purple-500" />
-                {currentIndex + index < t.academic.items.length - 1 && (
-                  <div className="w-1 h-40 bg-gradient-to-b from-purple-500 to-pink-400 mt-3 rounded-full" />
-                )}
+                <FaGraduationCap className="h-10 w-10 shrink-0 text-purple-500" />
+                <div className="mt-3 min-h-8 w-1 flex-1 rounded-full bg-gradient-to-b from-purple-500 to-pink-400" />
               </div>
 
               <div className="flex-1 py-4 px-4">
@@ -75,7 +78,7 @@ export default function AcademicCard() {
         <button
           type="button"
           onClick={previousEntry}
-          disabled={currentIndex === 0}
+          disabled={currentPage === 0}
           aria-label={t.academic.previous}
           className="p-3 rounded-full bg-purple-100 hover:bg-purple-200 transition disabled:opacity-40"
         >
@@ -84,7 +87,7 @@ export default function AcademicCard() {
         <button
           type="button"
           onClick={nextEntry}
-          disabled={currentIndex >= t.academic.items.length - 2}
+          disabled={currentPage >= pageCount - 1}
           aria-label={t.academic.next}
           className="p-3 rounded-full bg-purple-100 hover:bg-purple-200 transition disabled:opacity-40"
         >

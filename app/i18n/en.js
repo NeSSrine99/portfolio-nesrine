@@ -61,13 +61,14 @@ const en = {
         ],
       },
       {
-        title: "Certificate in Back-End Web Application Development",
+        title: "Back-End Development Training with PHP and Laravel",
         institution: "UTICA – National Federation of ICT, Tunisia",
         descriptions: [
-          "Completed a two-month training program in Laravel back-end development",
-          "Built and managed back-end systems using Laravel and PHP",
-          "Worked with databases, APIs, and web application architecture",
-          "Learned back-end development best practices and deployment fundamentals",
+          "Two-month practical training in back-end development",
+          "Web application development using PHP and Laravel",
+          "Database design and management with MySQL",
+          "Development and management of back-end features and APIs",
+          "Application of web development best practices",
         ],
       },
     ],
@@ -116,8 +117,13 @@ const en = {
         "Using logic and analysis to understand systems and improve performance.",
     },
   ],
+  softSkillsPrevious: "Previous soft skill",
+  softSkillsNext: "Next soft skill",
   certificates: {
     view: "View Certificate",
+    verifyOnline: "Verify certificate online",
+    close: "Close certificate preview",
+    certificate: "certificate",
   },
   projects: {
     title: "Featured",
@@ -129,7 +135,7 @@ const en = {
     code: "Code",
     items: [
       {
-        role: "Front-End Intern",
+        role: "Front-End Developer",
         description:
           "EMC is a robust web-based content management platform with an integrated, user-friendly dashboard, enabling continuous and efficient content control through advanced features.",
       },
@@ -149,7 +155,7 @@ const en = {
           "A modern rental website that allows users to browse and book houses online, view property details, and get in touch with landlords through a user-friendly interface.",
       },
       {
-        role: "Front-End Intern",
+        role: "Front-End Developer",
         description:
           "During my internship, I helped build the company website using React.js and Node.js, focusing on responsive UI, client-server integration, and performance optimization.",
       },

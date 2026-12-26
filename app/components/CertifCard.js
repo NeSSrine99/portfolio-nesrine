@@ -1,25 +1,21 @@
 "use client";
 
 import React, { useState } from "react";
-import { FaExternalLinkAlt } from "react-icons/fa";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 const CertifCard = ({
-  id,
   image = "",
   title = "Front-End",
   platform = "Coursera",
   date = "12/06/2024",
-  link = "https://coursera.org/verify/LUJ6WYL6XGRE",
+  onView,
 }) => {
   const [showInfo, setShowInfo] = useState(false);
   const { t } = useLanguage();
 
   const handleToggle = (e) => {
-    // Ignore clicks on links or their children
-    if (e.target.tagName.toLowerCase() === "a") return;
+    if (e.target.closest("button")) return;
 
-    // Only toggle on mobile
     if (window.innerWidth < 768) {
       setShowInfo((prev) => !prev);
     }
@@ -29,7 +25,7 @@ const CertifCard = ({
     <div
       onClick={handleToggle}
       className="
-        relative max-w-[200px] max-h-[200px] w-full overflow-hidden group 
+        relative mx-auto aspect-[4/3] w-full max-w-[260px] overflow-hidden group 
         hover:shadow-xl transition-shadow duration-300 
        border-2 border-gray-400 ring-2 ring-Primary cursor-pointer select-none
       "
@@ -38,7 +34,8 @@ const CertifCard = ({
       <img
         src={image}
         alt={title}
-        className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        loading="lazy"
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
       />
 
       {/* Info overlay */}
@@ -54,14 +51,16 @@ const CertifCard = ({
         <h3 className="text-lg font-semibold">{title}</h3>
         <p className="text-sm">{platform}</p>
         <p className="text-xs">{date}</p>
-        <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm underline text-blue-300 flex items-center gap-1 hover:text-blue-400 z-10"
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            onView();
+          }}
+          className="z-10 flex items-center gap-1 text-sm text-blue-300 underline hover:text-blue-400"
         >
-          {t.certificates.view} <FaExternalLinkAlt size={12} />
-        </a>
+          {t.certificates.view}
+        </button>
       </div>
     </div>
   );
