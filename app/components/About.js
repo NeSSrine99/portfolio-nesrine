@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Button from "./Button";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const container = {
   hidden: { opacity: 0 },
@@ -21,6 +22,7 @@ const item = {
 };
 
 const About = () => {
+  const { t } = useLanguage();
   return (
     <motion.div
       variants={container}
@@ -34,20 +36,14 @@ const About = () => {
         variants={item}
         className="text-black text-4xl font-bold font-['Roboto']"
       >
-        About<span className="text-Primary"> Me</span>
+        {t.about.title}<span className="text-Primary">{t.about.titleAccent}</span>
       </motion.h1>
 
       <motion.p
         variants={item}
-        className="text-neutral-600 text-lg sm:text-xl font-normal font-['Roboto'] max-w-3xl leading-relaxed"
+        className="text-neutral-600 text-base sm:text-lg font-normal font-['Roboto'] leading-8 text-justify max-w-5xl"
       >
-        I'm Nesrine, a web developer and aspiring UI/UX designer based in
-        Tunisia. With a background in development and a growing passion for
-        visual design, I enjoy building user-friendly websites using
-        technologies like Next.js and Tailwind CSS. I also love exploring tools
-        like Figma to design modern, clean, and accessible interfaces. I'm
-        currently focused on meaningful personal projects, improving my skills,
-        and exploring new opportunities to grow in tech.
+        {t.about.description}
       </motion.p>
     </motion.div>
   );

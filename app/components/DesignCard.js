@@ -8,6 +8,7 @@ import "swiper/css/pagination";
 import { FaFigma } from "react-icons/fa6";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const DesignCard = ({
   images = [
@@ -21,6 +22,7 @@ const DesignCard = ({
   tools = "Figma • Wireframing • Prototype",
   duration = "2 weeks",
 }) => {
+  const { t } = useLanguage();
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -56,14 +58,14 @@ const DesignCard = ({
         <h3 className="text-xl font-bold drop-shadow-lg">{title}</h3>
         <p className="text-sm text-gray-200">{subtitle}</p>
         <p className="text-xs text-gray-300 mt-1">{tools}</p>
-        <p className="text-xs text-gray-300">Duration: {duration}</p>
+        <p className="text-xs text-gray-300">{t.design.duration}: {duration}</p>
       </div>
 
       {/* Figma Button */}
       <motion.div
         whileHover={{ scale: 1.2 }}
         className="absolute top-3 right-3 z-50 bg-gradient-to-r from-purple-500 to-indigo-500 p-3 rounded-full shadow-lg cursor-pointer"
-        title="View Project on Figma"
+        title={t.design.figma}
       >
         <Link href={link} target="_blank" rel="noopener noreferrer">
           <FaFigma className="text-white w-5 h-5" />

@@ -6,6 +6,7 @@ import ScrollingSkills from "./ScrollingSkills";
 import Carousel from "./CarouselSoftskills";
 import CarouselCertif from "./CarouselCertif";
 import AcademicSection from "./AcademicSection";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 // تعريف الحركة بالـ framer-motion
 const fadeInUp = {
@@ -36,6 +37,7 @@ const CardWrapper = ({ children, index }) => (
 );
 
 const Grid = () => {
+  const { t } = useLanguage();
   return (
     <section className="relative px-4 py-14 lg:px-[120px] overflow-hidden">
       {/* Beautiful background gradient and shapes */}
@@ -54,7 +56,7 @@ const Grid = () => {
         className="text-center text-white text-3xl font-bold mb-12"
       >
         <span className="text-transparent bg-clip-text bg-Primary">
-          My Skills & Achievements
+          {t.skills.title}
         </span>
       </motion.h2>
       <div className="flex flex-col gap-10 ">

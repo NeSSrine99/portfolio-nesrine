@@ -2,6 +2,7 @@
 import React from "react";
 
 import { useState } from "react";
+import { useLanguage } from "../i18n/LanguageProvider";
 import {
   FaLocationArrow,
   FaGithub,
@@ -12,6 +13,7 @@ import {
 
 const Footer = () => {
   const [isPanelOpen, setIsPanelOpen] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <footer className="relative w-full pt-4 pb-10 bg-white overflow-hidden">
@@ -53,15 +55,14 @@ const Footer = () => {
       {/* ✅ Main Footer Content */}
       <div className="flex flex-col items-center text-center z-10 relative">
         <h1 className="text-3xl sm:text-4xl font-bold text-black">
-          Let’s <span className="text-Primary">work</span> together!
+          {t.contact.footerTitle}<span className="text-Primary">{t.contact.footerAccent}</span>{t.contact.footerTitleEnd}
         </h1>
         <p className="text-gray-600 md:mt-6 my-5 text-base max-w-xl">
-          Feel free to contact me for freelance projects, collaborations, or job
-          opportunities.
+          {t.contact.footerDescription}
         </p>
         <a href="mailto:nesrinasri99@gmail.com">
           <button className="mt-4 bg-Primary text-white px-6 py-2 rounded-full flex items-center gap-2 hover:brightness-110 transition">
-            Let’s get in touch <FaLocationArrow />
+            {t.contact.getInTouch} <FaLocationArrow />
           </button>
         </a>
       </div>

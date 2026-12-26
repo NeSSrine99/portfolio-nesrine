@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import ServiceCard from "./ServiceCard";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 // حركات الأنيميشن
 const containerVariants = {
@@ -22,6 +23,7 @@ const itemVariants = {
 
 const ListCardService = () => {
   const [services, setServices] = useState([]);
+  const { t } = useLanguage();
 
   useEffect(() => {
     fetch("/api/services")
@@ -39,11 +41,10 @@ const ListCardService = () => {
         className="text-4xl font-semibold text-black text-center my-10"
         id="services"
       >
-        Professional <span className="text-Primary">Services I </span>Offer
+        {t.services.title}<span className="text-Primary">{t.services.titleAccent}</span>{t.services.titleEnd}
       </motion.h1>
       <p className="text-center text-gray-500 max-w-xl mx-auto mb-10">
-        From design to development, I provide solutions to bring your ideas to
-        life.
+        {t.services.description}
       </p>
       <main className="flex flex-col items-center justify-center py-10  lg:px-20">
         <motion.div
@@ -54,7 +55,11 @@ const ListCardService = () => {
         >
           {services.map((service) => (
             <motion.div key={service.id} variants={itemVariants}>
-              <ServiceCard {...service} />
+              <ServiceCard
+                {...service}
+                name={t.services.items[service.id - 1]?.name ?? service.name}
+                desc={t.services.items[service.id - 1]?.description ?? service.desc}
+              />
             </motion.div>
           ))}
         </motion.div>

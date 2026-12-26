@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import { FaLinkedin, FaGitlab, FaFileDownload } from "react-icons/fa";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const ContactCard = () => {
+  const { t } = useLanguage();
   const links = [
     {
       href: "https://www.linkedin.com/in/nesrine-nasri-b6a348244/",
@@ -18,7 +20,7 @@ const ContactCard = () => {
     {
       href: "/images/CV-Nesrine.pdf",
       icon: <FaFileDownload />,
-      label: "Download CV",
+      label: t.contact.downloadCv,
       download: true,
     },
   ];

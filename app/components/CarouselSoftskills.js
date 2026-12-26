@@ -5,13 +5,14 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { CiCircleChevLeft, CiCircleChevRight } from "react-icons/ci";
-import softSkills from "../data/page";
 import SoftSkillsCard from "./SoftSkills";
 import { useRef } from "react";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const Carousel = () => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
+  const { t } = useLanguage();
 
   return (
     <div className="relative py-4 px-4 sm:px-8 max-w-full sm:max-w-[500px] mx-auto border-2 border-gray-200 bg-white rounded-lg shadow-lg overflow-hidden">
@@ -58,8 +59,8 @@ const Carousel = () => {
         }}
         className="px-4 sm:px-6"
       >
-        {softSkills.map((skill) => (
-          <SwiperSlide key={skill.id}>
+        {t.softSkills.map((skill, index) => (
+          <SwiperSlide key={index}>
             {({ isActive }) => (
               <div
                 className={`my-4 transition-all duration-300 relative ${

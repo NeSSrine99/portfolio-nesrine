@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import TestimonialCard from "./TestimonialCard";
 import { useEffect, useState } from "react";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const fetchTestimonials = async () => {
   const res = await fetch("/api/testimonials");
@@ -25,6 +26,7 @@ const cardVariants = {
 
 const TestimonialsSection = () => {
   const [testimonials, setTestimonials] = useState([]);
+  const { t } = useLanguage();
 
   useEffect(() => {
     fetchTestimonials().then(setTestimonials);
@@ -34,9 +36,9 @@ const TestimonialsSection = () => {
     <section className="py-16 px-4 bg-gray-50" id="testimonials">
       <div className="max-w-7xl mx-auto text-center mb-12">
         <h2 className="text-3xl font-bold text-gray-800 mb-2">
-          What People Say
+          {t.testimonials.title}
         </h2>
-        <p className="text-gray-500">Hear from people I’ve collaborated with</p>
+        <p className="text-gray-500">{t.testimonials.description}</p>
       </div>
       <main className="flex flex-col items-center justify-center py-10 lg:px-20">
         <motion.div
@@ -48,7 +50,14 @@ const TestimonialsSection = () => {
         >
           {testimonials.map((item) => (
             <motion.div key={item.id} variants={cardVariants}>
-              <TestimonialCard {...item} />
+              <TestimonialCard
+                {...item}
+                title={t.testimonials.items[item.id - 1]?.title ?? item.title}
+                testimonial={
+                  t.testimonials.items[item.id - 1]?.testimonial ??
+                  item.testimonial
+                }
+              />
             </motion.div>
           ))}
         </motion.div>

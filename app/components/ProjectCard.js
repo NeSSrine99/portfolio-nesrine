@@ -7,6 +7,7 @@ import { PiFilmReel } from "react-icons/pi";
 import { FaCodeBranch } from "react-icons/fa";
 import { RiCodeBoxFill, RiTriangleFill } from "react-icons/ri";
 import { CgFigma } from "react-icons/cg";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const ProjectCard = ({
   id,
@@ -21,6 +22,7 @@ const ProjectCard = ({
   iconLists = ["/images/re.svg", "/images/node-js.svg"],
 }) => {
   const [activeCard, setActiveCard] = useState("dev");
+  const { t } = useLanguage();
 
   return (
     <motion.div
@@ -67,7 +69,7 @@ const ProjectCard = ({
               </div>
 
               {nameSociete && role && (
-                <p className="text-sm text-gray-500 italic">Role: {role}</p>
+                <p className="text-sm text-gray-500 italic">{t.projects.role}: {role}</p>
               )}
               <p className="text-sm text-gray-700">{desc}</p>
 
@@ -88,13 +90,13 @@ const ProjectCard = ({
               <div className="flex justify-between items-start w-full mt-3 gap-2">
                 <Link href={liveSite}>
                   <div className="flex items-center gap-1 text-sm text-blue-600 cursor-pointer hover:underline">
-                    <p>Live Site</p>
+                    <p>{t.projects.live}</p>
                     <PiFilmReel />
                   </div>
                 </Link>
                 <Link href={codeGitlab}>
                   <div className="flex items-center gap-1 text-sm text-gray-600 cursor-pointer hover:underline">
-                    <p>Code</p>
+                    <p>{t.projects.code}</p>
                     <FaCodeBranch />
                   </div>
                 </Link>

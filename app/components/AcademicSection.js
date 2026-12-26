@@ -3,26 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FaGraduationCap } from "react-icons/fa6";
-
-const academics = [
-  {
-    title: "Technologie d'information et de communication",
-    institution: "Higher Institute of Technological Studies",
-    description1: "Proficiency in networks and systems",
-    description2: "Skills in web and mobile development",
-    description3: "Training in IT project management",
-    description4: "Web development: HTML, CSS, JavaScript",
-    description5: "Front-End with React and Next.js",
-  },
-  {
-    title: "Certification in Frontend Web Application Development",
-    institution: "Training and Promotion Center for Independent Work – Tozeur",
-    description1: "Built real-world projects using React, Node.js, and APIs",
-    description2: "UI/UX Design",
-    description3: "Web integration",
-    description4: "Frontend development",
-  },
-];
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.95, y: 30 },
@@ -35,12 +16,13 @@ const cardVariants = {
 };
 
 const AcademicCard = () => {
+  const { t } = useLanguage();
   return (
     <section
       className="flex flex-col items-center bg-white shadow px-4 py-12 space-y-12"
       id="academic"
     >
-      {academics.map((item, index) => (
+      {t.academic.items.map((item, index) => (
         <motion.div
           key={index}
           className="relative   flex   items-start w-full max-w-3xl space-y-6 sm:space-y-0 "
@@ -62,11 +44,9 @@ const AcademicCard = () => {
               {item.institution}
             </p>
             <ul className="text-gray-700 space-y-2 text-sm list-disc list-inside">
-              {item.description1 && <li>{item.description1}</li>}
-              {item.description2 && <li>{item.description2}</li>}
-              {item.description3 && <li>{item.description3}</li>}
-              {item.description4 && <li>{item.description4}</li>}
-              {item.description5 && <li>{item.description5}</li>}
+              {item.descriptions.map((description) => (
+                <li key={description}>{description}</li>
+              ))}
             </ul>
           </div>
         </motion.div>

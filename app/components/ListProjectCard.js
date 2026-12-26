@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 // أنيميشن عام للحاوية
 const containerVariants = {
@@ -23,6 +24,7 @@ const itemVariants = {
 
 const ListProjectCard = () => {
   const [projects, setProjects] = useState([]);
+  const { t } = useLanguage();
 
   useEffect(() => {
     fetch("/api/projects")
@@ -42,7 +44,7 @@ const ListProjectCard = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        Featured <span className="text-Primary">Projects </span>
+        {t.projects.title} <span className="text-Primary">{t.projects.titleAccent} </span>
       </motion.h1>
 
       <motion.p
@@ -51,7 +53,7 @@ const ListProjectCard = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.3 }}
       >
-        A selection of my recent work showcasing skills and creativity.
+        {t.projects.description}
       </motion.p>
 
       <motion.div
@@ -62,7 +64,12 @@ const ListProjectCard = () => {
       >
         {projects.map((project) => (
           <motion.div key={project.id} variants={itemVariants}>
-            <ProjectCard {...project} skills={project.skills} />
+            <ProjectCard
+              {...project}
+              role={t.projects.items[project.id - 1]?.role ?? project.role}
+              desc={t.projects.items[project.id - 1]?.description ?? project.desc}
+              skills={project.skills}
+            />
           </motion.div>
         ))}
       </motion.div>

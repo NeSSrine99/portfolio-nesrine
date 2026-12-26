@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const CertifCard = ({
   id,
@@ -12,6 +13,7 @@ const CertifCard = ({
   link = "https://coursera.org/verify/LUJ6WYL6XGRE",
 }) => {
   const [showInfo, setShowInfo] = useState(false);
+  const { t } = useLanguage();
 
   const handleToggle = (e) => {
     // Ignore clicks on links or their children
@@ -58,7 +60,7 @@ const CertifCard = ({
           rel="noopener noreferrer"
           className="text-sm underline text-blue-300 flex items-center gap-1 hover:text-blue-400 z-10"
         >
-          View Certificate <FaExternalLinkAlt size={12} />
+          {t.certificates.view} <FaExternalLinkAlt size={12} />
         </a>
       </div>
     </div>
