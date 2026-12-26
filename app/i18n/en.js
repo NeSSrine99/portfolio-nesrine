@@ -14,6 +14,8 @@ const en = {
       "Creating interactive, high-performance web experiences that inspire",
     tagline: "Let’s build something great together!",
     button: "Show My Work",
+    phone: "Phone",
+    email: "Email",
   },
   about: {
     title: "About",

@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
-import { TbDeviceDesktopCode } from "react-icons/tb";
-
 import { FiAlignRight } from "react-icons/fi";
 
 import { motion } from "framer-motion";
@@ -21,7 +20,14 @@ const Navbar = () => {
       className="flex items-center justify-between w-full text-white bg-Primary px-4 py-4"
     >
       <div className="flex items-center gap-2">
-        <TbDeviceDesktopCode size={40} className="text-white" />
+        <Image
+          src="/images/moi.png"
+          alt="Nesrine Nasri"
+          width={100}
+          height={100}
+          priority
+          className="h-12 w-12 rounded-full bg-white object-cover"
+        />
 
         <div>
           <p className="font-bold ">Nesrine Nasri</p>
@@ -59,7 +65,11 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div className="flex items-center gap-3 lg:hidden">
-        <LanguageSwitcher locale={locale} setLocale={setLocale} label={t.navbar.language} />
+        <LanguageSwitcher
+          locale={locale}
+          setLocale={setLocale}
+          label={t.navbar.language}
+        />
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={t.navbar.menu}
@@ -102,32 +112,65 @@ const Navbar = () => {
         </motion.div>
       )}
       <div className="hidden lg:block">
-        <LanguageSwitcher locale={locale} setLocale={setLocale} label={t.navbar.language} />
+        <LanguageSwitcher
+          locale={locale}
+          setLocale={setLocale}
+          label={t.navbar.language}
+        />
       </div>
     </motion.nav>
   );
 };
 
-const LanguageSwitcher = ({ locale, setLocale, label }) => (
-  <div
-    className="flex items-center gap-1 text-sm"
-    role="group"
-    aria-label={label}
-  >
-    {["en", "fr"].map((language) => (
-      <button
-        key={language}
-        type="button"
-        onClick={() => setLocale(language)}
-        aria-pressed={locale === language}
-        className={`rounded px-2 py-1 transition hover:bg-white/15 ${
-          locale === language ? "font-bold underline underline-offset-4" : "opacity-75"
+const UKFlag = () => (
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
+    <rect width="60" height="60" fill="#012169" />
+    <path d="M0 0L60 60M60 0L0 60" stroke="#fff" strokeWidth="12" />
+    <path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" strokeWidth="5" />
+    <path d="M30 0V60M0 30H60" stroke="#fff" strokeWidth="18" />
+    <path d="M30 0V60M0 30H60" stroke="#C8102E" strokeWidth="10" />
+  </svg>
+);
+
+const FranceFlag = () => (
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
+    <rect width="20" height="60" fill="#0055A4" />
+    <rect x="20" width="20" height="60" fill="#fff" />
+    <rect x="40" width="20" height="60" fill="#EF4135" />
+  </svg>
+);
+
+const LanguageSwitcher = ({ locale, setLocale, label }) => {
+  const isFrench = locale === "fr";
+
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isFrench}
+      aria-label={`${label}: Français`}
+      onClick={() => setLocale(isFrench ? "en" : "fr")}
+      className="relative h-8 w-16 shrink-0 cursor-pointer rounded-full bg-white/20 transition-colors hover:bg-white/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      {/* Language text, on the side opposite the flag */}
+      <span
+        className={`absolute top-1/2 -translate-y-1/2 text-xs font-bold ${
+          isFrench ? "left-2.5" : "right-2.5"
         }`}
       >
-        {language.toUpperCase()}
-      </button>
-    ))}
-  </div>
-);
+        {isFrench ? "FR" : "EN"}
+      </span>
+
+      {/* Sliding flag */}
+      <span
+        className={`absolute left-1 top-1 h-6 w-6 overflow-hidden rounded-full shadow-md ring-1 ring-white transition-transform duration-300 motion-reduce:transition-none ${
+          isFrench ? "translate-x-8" : "translate-x-0"
+        }`}
+      >
+        {isFrench ? <FranceFlag /> : <UKFlag />}
+      </span>
+    </button>
+  );
+};
 
 export default Navbar;

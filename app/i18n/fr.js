@@ -14,6 +14,8 @@ const fr = {
       "Je crée des expériences web interactives et performantes qui font la différence",
     tagline: "Ensemble, donnons vie à vos idées !",
     button: "Découvrir mes projets",
+    phone: "Téléphone",
+    email: "E-mail",
   },
   about: {
     title: "À propos",
