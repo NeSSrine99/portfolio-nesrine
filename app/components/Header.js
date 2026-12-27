@@ -13,7 +13,7 @@
     const email = "nesrinasri99@gmail.com";
 
     return (
-      <header className="bg-white relative bg-[url('/images/header.jfif')] bg-cover bg-center text-white rounded-b-4xl pb-20 lg:h-[600px] sm:h-[550px] ">
+      <header className="bg-white relative bg-[url('/images/background.jfif')] bg-cover bg-center text-white rounded-b-4xl pb-20 lg:h-[600px] sm:h-[550px] ">
         <div className="absolute inset-0 bg-black/60 rounded-b-4xl"></div>
 
         <motion.div
