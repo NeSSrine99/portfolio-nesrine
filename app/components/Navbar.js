@@ -21,7 +21,7 @@ const Navbar = () => {
     >
       <div className="flex items-center gap-2">
         <Image
-          src="/images/nesrin.png"
+          src="/images/ProfessionalPhoto.png"
           alt="Nesrine Nasri"
           width={100}
           height={100}

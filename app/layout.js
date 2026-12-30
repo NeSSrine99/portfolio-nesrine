@@ -46,7 +46,7 @@ export const metadata = {
     alternateLocale: ["fr_FR"],
     images: [
       {
-        url: "/images/nesrin.png",
+        url: "/images/ProfessionalPhoto.png",
         alt: "Portfolio of Nesrine Nasri, web developer in Tunisia",
       },
     ],
