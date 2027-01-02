@@ -9,7 +9,7 @@
 
   const Header = () => {
     const { t } = useLanguage();
-    const phoneNumber = "55891277";
+    const phoneNumber = "+216 55891277";
     const email = "nesrinasri99@gmail.com";
 
     return (
